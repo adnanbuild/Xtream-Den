@@ -1,0 +1,113 @@
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Glassmorphism Classes */
+.glass-nav {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+}
+
+.hover-glow:hover {
+    box-shadow: 0 0 30px rgba(0, 123, 255, 0.15);
+    transform: translateY(-5px);
+    border-color: rgba(0, 123, 255, 0.3);
+}
+
+/* Animated Blobs */
+.animate-blob {
+    animation: blob 7s infinite;
+}
+
+@keyframes blob {
+    0% { transform: translate(0px, 0px) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+    100% { transform: translate(0px, 0px) scale(1); }
+}
+
+.animation-delay-2000 {
+    animation-delay: 2s;
+}
+
+/* Reveal On Scroll Animations */
+.reveal-section {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1s ease-out;
+}
+
+.reveal-section.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-section.slide-right {
+    transform: translateX(-50px);
+}
+.reveal-section.slide-right.active {
+    transform: translateX(0);
+}
+
+.reveal-section.slide-left {
+    transform: translateX(50px);
+}
+.reveal-section.slide-left.active {
+    transform: translateX(0);
+}
+
+/* Staggered Delays for Grids */
+.stagger-1.active { transition-delay: 0.1s; }
+.stagger-2.active { transition-delay: 0.2s; }
+.stagger-3.active { transition-delay: 0.3s; }
+
+/* Pulse Animation */
+.animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .8; }
+}
+
+/* Nav Link Hover Effect */
+.nav-link {
+    position: relative;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: #007bff;
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
